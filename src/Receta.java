@@ -7,7 +7,7 @@ Los nombres de los insumos se guardan en minusculas para que coincidan con las c
 
 *NOTA*
 El documento no nombra el metodo de calculo proporcional. 
-Para los Participantes 3 y 4 el metodo se llama calcularInsumosPorMeta(int metaGalletas) y devuelve un Map<String, Double>.
+Para los compañeros que eliguieron el paso 3 y 4 el metodo se llama calcularInsumosPorMeta(int metaGalletas) y devuelve un Map<String, Double>.
 
 */
 
