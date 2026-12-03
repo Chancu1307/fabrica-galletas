@@ -20,8 +20,8 @@ public class FabricaService {
       registrarIngrediente(new Ingrediente(nombreHarina, unidadGramos, harinaInicial, harinaMinima));
       registrarIngrediente(new Ingrediente(nombreAzucar, unidadGramos, azucarInicial, azucarMinima));
       registrarIngrediente(new Ingrediente(nombreMantequilla, unidadGramos, mantequillaInicial, mantequillaMinima));
-      registrarIngrediente(new Ingrediente(nombreChispas, unidadGramos, ChispasIniciales, ChispasMinima));
-      registrarIngrediente(new Ingrediente(nombreHuevos, unidadUnidades, huevosiniciales, huevosminimo));
+      registrarIngrediente(new Ingrediente(nombreChispas, unidadGramos, chispasIniciales, chispasMinima));
+      registrarIngrediente(new Ingrediente(nombreHuevos, unidadUnidades, huevosIniciales, huevosMinimo));
 
       Receta chispas = new Receta(nombreRecetaChispas, loteChispas);
       chispas.agregarInsumo(claveHarina, insumoHarinaChispas);
@@ -37,6 +37,7 @@ public class FabricaService {
       mantequilla.agregarInsumo(claveMantequilla, insumoMantequillaMantequilla);
       mantequilla.agregarInsumo(claveHuevos, insumoHuevosMantequilla);
       catalogoRecetas.add(mantequilla);
+    }
 
       public void registrarIngrediente(Ingrediente ingrediente) {
          if (ingrediente != null) {
@@ -59,7 +60,7 @@ public class FabricaService {
             return 0;
         }
 
-        Double maxLotes = Double.MAX_VALUE;
+        double maxLotes = Double.MAX_VALUE;
         Map<String, Double> insumos = receta.getInsumosRequeridos();
 
         if (insumos == null || insumos.isEmpty()) {
@@ -103,27 +104,26 @@ public class FabricaService {
             Ingrediente ing = inventario.get(clave);
 
             if (ing== null) {
-                faltantes.append("Falta el ingrediente en inventario: ").append(entry.getKey()); 
+                faltantes.append("\n- Falta el ingrediente en inventario: ").append(entry.getKey()); 
             } else if (ing.getStockActual() < requerido) {
                 double falta = requerido - ing.getStockActual();
                 faltantes.append(String.format(
                     "\n- %s: faltan %.2f %s",
-                    ing.getNombre(), falta, ing.getUnidad()
-                ));
+                    ing.getNombre(), falta, ing.getUnidad()));
             }
         }
 
         if (faltantes.length() > 0) {
-            return "No alcanza el inventario para producir" + cantidadDeseada + "galletas" + faltantes;  
+            return "No alcanza el inventario para producir " + cantidadDeseada + " galletas" + faltantes;  
         }
 
         for (Map.Entry<String, Double> entry : necesarios.entrySet()) {
             String clave = entry.getKey().trim().toLowerCase();
             double requerido = entry.getValue();
-            Inventario.get(clave).consumirStock(requerido);
+            inventario.get(clave).consumirStock(requerido);
         }
 
-        return "Produccion registrada: " + cantidadDeseada + "galletas de " + receta.getNombreGalleta() + ".";
+        return "Produccion registrada: " + cantidadDeseada + " galletas de " + receta.getNombreGalleta() + ".";
      }
 
      public String generarListaCompras(Receta receta, int metaGalletas) {
