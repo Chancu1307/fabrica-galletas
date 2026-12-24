@@ -17,26 +17,31 @@ public class FabricaService {
         // nombreIngrediente, unidadMedida, stockActual, stockMinimo, galletasPorLote, cantidadInsumo)
         // para alimentar los datos cuando el usuario interactúe con el programa.
         // por favor ten presente los nombres de las variables que declare dentro de esta parte para que asi se puedan tomar los datos de manera correcta.
-      registrarIngrediente(new Ingrediente(nombreHarina, unidadGramos, harinaInicial, harinaMinima));
-      registrarIngrediente(new Ingrediente(nombreAzucar, unidadGramos, azucarInicial, azucarMinima));
-      registrarIngrediente(new Ingrediente(nombreMantequilla, unidadGramos, mantequillaInicial, mantequillaMinima));
-      registrarIngrediente(new Ingrediente(nombreChispas, unidadGramos, chispasIniciales, chispasMinima));
-      registrarIngrediente(new Ingrediente(nombreHuevos, unidadUnidades, huevosIniciales, huevosMinimo));
+      registrarIngrediente(new Ingrediente(
+                Main.NOMBRE_HARINA, Main.UNIDAD_GRAMOS, Main.STOCK_HARINA, Main.MIN_HARINA));
+        registrarIngrediente(new Ingrediente(
+                Main.NOMBRE_AZUCAR, Main.UNIDAD_GRAMOS, Main.STOCK_AZUCAR, Main.MIN_AZUCAR));
+        registrarIngrediente(new Ingrediente(
+                Main.NOMBRE_MANTEQUILLA, Main.UNIDAD_GRAMOS, Main.STOCK_MANTEQUILLA, Main.MIN_MANTEQUILLA));
+        registrarIngrediente(new Ingrediente(
+                Main.NOMBRE_CHISPAS, Main.UNIDAD_GRAMOS, Main.STOCK_CHISPAS, Main.MIN_CHISPAS));
+        registrarIngrediente(new Ingrediente(
+                Main.NOMBRE_HUEVOS, Main.UNIDAD_UNIDADES, Main.STOCK_HUEVOS, Main.MIN_HUEVOS));
 
-      Receta chispas = new Receta(nombreRecetaChispas, loteChispas);
-      chispas.agregarInsumo(claveHarina, insumoHarinaChispas);
-      chispas.agregarInsumo(claveAzucar, insumoAzucarChispas);
-      chispas.agregarInsumo(claveMantequilla, insumoMantequillaChispas);
-      chispas.agregarInsumo(claveChispas, insumoChispasChispas);
-      chispas.agregarInsumo(claveHuevos, insumoHuevosChispas);
-      catalogoRecetas.add(chispas);
+        Receta chispas = new Receta(Main.NOMBRE_RECETA_CHISPAS, Main.LOTE_CHISPAS);
+        chispas.agregarInsumo(Main.CLAVE_HARINA, Main.INSUMO_HARINA_CHISPAS);
+        chispas.agregarInsumo(Main.CLAVE_AZUCAR, Main.INSUMO_AZUCAR_CHISPAS);
+        chispas.agregarInsumo(Main.CLAVE_MANTEQUILLA, Main.INSUMO_MANTEQUILLA_CHISPAS);
+        chispas.agregarInsumo(Main.CLAVE_CHISPAS, Main.INSUMO_CHISPAS_CHISPAS);
+        chispas.agregarInsumo(Main.CLAVE_HUEVOS, Main.INSUMO_HUEVOS_CHISPAS);
+        catalogoRecetas.add(chispas);
 
-      Receta mantequilla = new Receta(nombreRecetaMantequilla, loteMantequilla);
-      mantequilla.agregarInsumo(claveHarina, insumoHarinaMantequilla);
-      mantequilla.agregarInsumo(claveAzucar, insumoAzucarMantequilla);
-      mantequilla.agregarInsumo(claveMantequilla, insumoMantequillaMantequilla);
-      mantequilla.agregarInsumo(claveHuevos, insumoHuevosMantequilla);
-      catalogoRecetas.add(mantequilla);
+        Receta mantequilla = new Receta(Main.NOMBRE_RECETA_MANTEQUILLA, Main.LOTE_MANTEQUILLA);
+        mantequilla.agregarInsumo(Main.CLAVE_HARINA, Main.INSUMO_HARINA_MANTEQUILLA);
+        mantequilla.agregarInsumo(Main.CLAVE_AZUCAR, Main.INSUMO_AZUCAR_MANTEQUILLA);
+        mantequilla.agregarInsumo(Main.CLAVE_MANTEQUILLA, Main.INSUMO_MANTEQUILLA_MANTEQUILLA);
+        mantequilla.agregarInsumo(Main.CLAVE_HUEVOS, Main.INSUMO_HUEVOS_MANTEQUILLA);
+        catalogoRecetas.add(mantequilla);
     }
 
       public void registrarIngrediente(Ingrediente ingrediente) {
