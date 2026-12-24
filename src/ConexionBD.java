@@ -21,10 +21,11 @@ public class ConexionBD {
     }
 
     public static void main(String[] args) {
-        try (Connection conn = obtenerConexion()) {
-            System.out.println("Conexión exitosa a fabrica_galletas.");
-        } catch (SQLException e) {
-            System.out.println("Error de conexión: " + e.getMessage());
-        }
+    try (Connection conn = obtenerConexion()) {
+        String catalog = conn.getCatalog();
+        System.out.println("Conexión exitosa a " + catalog + ".");
+    } catch (SQLException e) {
+        System.out.println("Error de conexión: " + e.getMessage());
     }
+}
 }
